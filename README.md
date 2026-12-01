@@ -1,4 +1,6 @@
-# Who Was On
+# At Tonight's Performance
+
+Formerly "Who Was On". The repo, Worker and database keep the name `who-was-on`.
 
 Log the Broadway performance you went to and keep the cast you saw. The unit of record is the performance (show, date, matinee or evening), shared by everyone who was there.
 

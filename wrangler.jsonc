@@ -1,5 +1,5 @@
 {
-  // Who Was On: one Cloudflare Worker serves the site (public/) and the API (/api/*), with a D1 database.
+  // At Tonight's Performance (Worker and database keep the name who-was-on): one Cloudflare Worker serves the site (public/) and the API (/api/*), with a D1 database.
   "name": "who-was-on",
   "main": "src/worker.js",
   "compatibility_date": "2025-09-01",

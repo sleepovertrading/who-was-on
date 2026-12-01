@@ -318,7 +318,7 @@ function thisWeek(mine){
 function viewMe(){
   var mine=allPerfs(function(p){return S.diary.has(p.id);}),t=tally(mine),wrap=[];
   if(!S.user||!mine.length){
-    wrap.push(h("div",{class:"stack"},h("div",{class:"eyebrow",text:"Your theatre history"}),
+    wrap.push(h("div",{class:"stack"},h("div",{class:"eyebrow",text:"At tonight’s performance…"}),
       h("h1",{text:"Every night you went, and exactly who was on."}),
       h("p",{class:"muted",style:"margin:0;max-width:60ch",text:"Add the date you saw a show and keep the cast from that performance: principals, understudies, swings. Then follow anyone you've seen across every night in the archive."}),
       h("div",{class:"row"},h("a",{class:"btn primary",href:"#/add",text:"Add a night"}),
@@ -522,7 +522,7 @@ function drawCard(lines){ // lines: {eyebrow,title,sub,rows:[{left,right,tag}],s
   if(rows.length>shown.length){x.fillStyle="#6C6C7E";x.font=F(500,26);x.fillText("+ "+(rows.length-shown.length)+" more",P,y+rh*0.66);}
   var ag=x.createLinearGradient(P,0,P+260,0);ag.addColorStop(0,"#FF7A59");ag.addColorStop(1,"#FFB84D");
   x.fillStyle=ag;x.beginPath();x.arc(P+12,H-88,12,0,Math.PI*2);x.fill();
-  x.fillStyle="#F3F3F7";x.font=F(800,36);x.fillText("Who Was On",P+40,H-76);
+  x.fillStyle="#F3F3F7";x.font=F(800,36);x.fillText("At Tonight’s Performance",P+40,H-76);
   if(lines.foot){x.textAlign="right";x.fillStyle="#6C6C7E";x.font=F(500,26);x.fillText(lines.foot,W-P,H-78);x.textAlign="left";}
   return c;
 }
@@ -541,13 +541,13 @@ async function shareCard(lines,filename){
 function shareNight(p){
   shareCard({eyebrow:"At this performance",title:p.showTitle,sub:[fmtDate(p.date),slotName(p.slot),p.theatre].filter(Boolean).join(" · "),
     rows:cleanCast(p.cast).map(function(r){return {left:r.role,right:r.performer,tag:r.status!=="billed"?statusName(r.status):""};}),
-    foot:S.diary.has(p.id)?"I was there":""},"who-was-on-"+p.id+".png");
+    foot:S.diary.has(p.id)?"I was there":""},"at-tonights-performance-"+p.id+".png");
 }
 function shareYear(mine){
   var year=String(mine[0].date).slice(0,4),these=mine.filter(function(p){return String(p.date).slice(0,4)===year;}),t=tally(these);
   shareCard({eyebrow:"My year at the theatre",title:year,sub:these.length===mine.length?"":plural(mine.length,"night","nights")+" logged all-time",
-    stats:[{n:these.length,label:these.length===1?"night":"nights"},{n:t.shows.length,label:t.shows.length===1?"show":"shows"},{n:t.people.length,label:"performers seen"}],
-    rows:these.slice().reverse().map(function(p){return {left:fmtDate(p.date,{month:"short",day:"numeric"}),right:p.showTitle,tag:""};})},"who-was-on-"+year+".png");
+    stats:[{n:these.length,label:these.length===1?"night":"nights"},{n:t.shows.length,label:t.shows.length===1?"show":"shows"},{n:t.people.length,label:t.people.length===1?"performer seen":"performers seen"}],
+    rows:these.slice().reverse().map(function(p){return {left:fmtDate(p.date,{month:"short",day:"numeric"}),right:p.showTitle,tag:""};})},"at-tonights-performance-"+year+".png");
 }
 
 /* ---------- sign in ---------- */

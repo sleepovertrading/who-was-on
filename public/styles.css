@@ -250,3 +250,8 @@ a.stub:hover{border-color:var(--line-strong);background:var(--raised);transform:
 .stub.tilt{transform:rotate(-1.2deg);box-shadow:0 18px 40px -22px rgba(0,0,0,.9)}
 @media (max-width:760px){.steps{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.stub.tilt{transform:none}}
+
+/* brand */
+.brand .at{font-weight:500;color:var(--muted);margin-right:-1px}
+@media (max-width:640px){.brand{font-size:16px}.account .who{display:none}}
+@media (max-width:380px){.brand{font-size:15px}}

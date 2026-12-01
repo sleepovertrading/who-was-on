@@ -1,4 +1,4 @@
-// Who Was On: API for the site. Static files in public/ are served by Cloudflare before this runs.
+// At Tonight's Performance (repo and Worker are still named who-was-on): API for the site. Static files in public/ are served by Cloudflare before this runs.
 
 const STATUSES = ["billed", "understudy", "standby", "swing", "alternate"];
 const SESSION_DAYS = 90;
@@ -109,8 +109,8 @@ async function sendLoginCode(env, email, code) {
   if (!env.EMAIL) throw new Error("email sending is not switched on");
   await env.EMAIL.send({
     to: email,
-    from: { email: env.MAIL_FROM, name: "Who Was On" },
-    subject: "Your Who Was On sign-in code: " + code,
+    from: { email: env.MAIL_FROM, name: "At Tonight’s Performance" },
+    subject: "Your At Tonight’s Performance sign-in code: " + code,
     text: "Your sign-in code is " + code + ". It works for 10 minutes. If you didn't ask for it, ignore this email.",
   });
   return {};
@@ -458,7 +458,7 @@ async function attend(env, user, perfId, on) {
    the IBDB id and, for people, a freely licensed photo on Wikimedia Commons. Matching is deliberately
    strict: a wrong person's photo is worse than no photo. Unmatched names fall back to search links. */
 
-const WD_AGENT = "WhoWasOn/1.0 (https://github.com/sleepovertrading/who-was-on)";
+const WD_AGENT = "AtTonightsPerformance/1.0 (https://github.com/sleepovertrading/who-was-on)";
 const STAGE_JOBS = ["Q33999", "Q2259451", "Q10800557", "Q10798782", "Q177220", "Q5716684", "Q2405480", "Q488205", "Q2490358", "Q3282637"];
 const IBDB = {
   performer: { prop: "P1220", url: (id) => "https://www.ibdb.com/person.php?id=" + id },
