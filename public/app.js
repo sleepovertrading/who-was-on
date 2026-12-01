@@ -520,14 +520,18 @@ function drawCard(lines){ // lines: {eyebrow,title,sub,rows:[{left,right,tag}],s
     var right=clip(r.right+(r.tag?"  · "+r.tag:""),W*0.56);x.fillText(right,W-P,by);
     x.textAlign="left";x.font=F(500,fs);x.fillStyle="#9C9CAE";x.fillText(clip(r.left,W-2*P-x.measureText(right).width-80),P,by);y+=rh;});
   if(rows.length>shown.length){x.fillStyle="#6C6C7E";x.font=F(500,26);x.fillText("+ "+(rows.length-shown.length)+" more",P,y+rh*0.66);}
-  var ag=x.createLinearGradient(P,0,P+260,0);ag.addColorStop(0,"#FF7A59");ag.addColorStop(1,"#FFB84D");
-  x.fillStyle=ag;x.beginPath();x.arc(P+12,H-88,12,0,Math.PI*2);x.fill();
-  x.fillStyle="#F3F3F7";x.font=F(800,36);x.fillText("At Tonight’s Performance",P+40,H-76);
+  var SF="'DM Serif Display',Georgia,serif",my=H-128; // the insert-card mark, then the name
+  x.fillStyle="#F4EFE4";x.beginPath();x.roundRect(P,my,56,70,6);x.fill();
+  x.fillStyle="#F2B705";x.fillRect(P+18,my+14,20,3);
+  x.fillStyle="#14141B";x.textAlign="center";x.font="italic 28px "+SF;x.fillText("T’P",P+28,my+52);x.textAlign="left";
+  x.fillStyle="#F3F3F7";x.font="15px "+SF;x.fillText("A T",P+76,my+16);
+  x.fillStyle="#FFC83D";x.fillRect(P+76,my+24,34,3);
+  x.fillStyle="#F3F3F7";x.font="italic 38px "+SF;x.fillText("Tonight’s Performance",P+76,my+62);
   if(lines.foot){x.textAlign="right";x.fillStyle="#6C6C7E";x.font=F(500,26);x.fillText(lines.foot,W-P,H-78);x.textAlign="left";}
   return c;
 }
 async function shareCard(lines,filename){
-  try{if(document.fonts&&document.fonts.load) await document.fonts.load("800 96px 'Plus Jakarta Sans'");}catch(e){}
+  try{if(document.fonts&&document.fonts.load) await Promise.all([document.fonts.load("800 96px 'Plus Jakarta Sans'"),document.fonts.load("italic 38px 'DM Serif Display'"),document.fonts.load("15px 'DM Serif Display'")]);}catch(e){}
   var canvas=drawCard(lines);
   canvas.toBlob(async function(blob){
     if(!blob){banner("The image couldn't be made in this browser.",true);return;}

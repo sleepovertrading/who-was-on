@@ -25,7 +25,6 @@ button,input,select{font:inherit;color:inherit}
 .bar{position:sticky;top:0;z-index:10;background:rgba(11,11,16,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .bar-in{max-width:960px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:18px}
 .brand{font-weight:800;font-size:18px;letter-spacing:-.02em;display:flex;align-items:center;gap:6px;white-space:nowrap}
-.brand i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--a1)}
 .tabs{display:flex;gap:4px;align-items:center;margin-left:8px}
 .tabs a{padding:7px 13px;border-radius:99px;font-weight:600;font-size:14px;color:var(--muted)}
 .tabs a:hover{color:var(--ink)}
@@ -251,7 +250,12 @@ a.stub:hover{border-color:var(--line-strong);background:var(--raised);transform:
 @media (max-width:760px){.steps{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.stub.tilt{transform:none}}
 
-/* brand */
-.brand .at{font-weight:500;color:var(--muted);margin-right:-1px}
-@media (max-width:640px){.brand{font-size:16px}.account .who{display:none}}
-@media (max-width:380px){.brand{font-size:15px}}
+/* brand: the insert-card lockup. Serif is for the name only; the interface stays in the sans. */
+.brand{gap:10px;font-weight:400;letter-spacing:0}
+.brand img{display:block;flex:none}
+.brand .lockup{display:flex;flex-direction:column;gap:3px;font-family:"DM Serif Display",Georgia,serif;line-height:1}
+.brand .at{font-size:9px;letter-spacing:.32em;color:var(--ink)}
+.brand .rule{width:22px;height:2px;background:#FFC83D}
+.brand .name{font-size:19px;font-style:italic;white-space:nowrap}
+@media (max-width:640px){.account .who{display:none}}
+@media (max-width:380px){.brand .name{font-size:17px}.brand img{width:26px;height:26px}}
