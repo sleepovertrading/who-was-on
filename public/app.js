@@ -563,7 +563,9 @@ function viewSignIn(){
   var A=S.auth,say=function(t){A.msg=t;var m=document.getElementById("auth-msg");if(m)m.textContent=t;};
   if(S.user) return [h("div",{class:"panel"},h("h2",{text:"You're signed in"}),h("p",{class:"muted",style:"margin:0",text:S.user.email}),
     h("div",null,h("a",{class:"btn primary",href:"#/add",text:"Add a night"})))];
-  if(S.signIn==="access") return [h("div",{class:"note bad",text:"Your sign-in has expired. Reload the page to sign in again."})];
+  if(S.signIn==="access") return [/workers\.dev$/.test(location.hostname)?h("div",{class:"note bad",text:"Your sign-in has expired. Reload the page to sign in again."})
+    :h("div",{class:"panel",style:"max-width:520px"},h("h2",{text:"Sign-in opens soon"}),h("p",{class:"muted",style:"margin:0",text:"Adding your own nights isn’t open to everyone yet. Until it is, you can browse every show, performer and theatre in the archive."}),
+      h("div",null,h("a",{class:"btn primary",href:"#/archive",text:"Browse the archive"})))];
   if(A.step==="email") return [h("form",{class:"panel",style:"max-width:460px",onsubmit:async function(e){e.preventDefault();say("Sending…");
       try{var r=await send("POST","/api/auth/request",{email:A.email});A.step="code";A.msg=r.devCode?"Development mode: your code is "+r.devCode:"";render();}
       catch(err){say(err.message);}}},

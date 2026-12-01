@@ -6,6 +6,12 @@
   // Keep variables and secrets added in the Cloudflare dashboard (the Anthropic key) when a new version deploys.
   "keep_vars": true,
   "assets": { "directory": "./public", "binding": "ASSETS" },
+  // The public address. The domain's nameservers point at Cloudflare; the registration stays at DreamHost.
+  "routes": [
+    { "pattern": "tonightsperformance.com", "custom_domain": true },
+    { "pattern": "www.tonightsperformance.com", "custom_domain": true }
+  ],
+  "workers_dev": true,
   "d1_databases": [
     {
       "binding": "DB",
